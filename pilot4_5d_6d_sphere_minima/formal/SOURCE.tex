@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Exact Global Frame Minima in Dimensions 5 and 6: Closing $(5,5)$, $(6,4)$, $(6,5)$, and $(6,6)$}
+\author{Project Aletheia --- Pilot 4 (\texttt{PILOT4-DIM-R3-MINIMA-5-5})}
+\date{2026-12-14}
+\begin{document}
+\maketitle
+
+\section{Problem Statement}
+For ambient dimension $d \ge 2$ and $k \ge 1$ linear tangent vector fields on $S^{d-1}$ given by skew-symmetric matrices $A_1, \dots, A_k \in \mathfrak{so}(d)$, define
+\[
+G_{ij} = \frac{A_i^T A_j + A_j^T A_i}{2}, \qquad
+s = \sum_{i=1}^k \operatorname{tr}(G_{ii}), \qquad
+X = \sum_{i,j=1}^k \|G_{ij}\|_F^2, \qquad
+W_{ij} = \operatorname{tr}(G_{ij}).
+\]
+The sphere-averaged orthonormality frame error is
+\[
+L(A_1,\dots,A_k) = k - \frac{2s}{d} + \frac{2X + \|W\|_F^2}{d(d+2)}, \qquad
+E^*(d,k) = \inf_{A_1,\dots,A_k \in \mathfrak{so}(d)} L(A_1,\dots,A_k).
+\]
+In the orthonormal two-form basis $e_a \wedge e_b$ ($a<b$), let $G = \sum_{i=1}^k b_i b_i^T \succeq 0$ ($\operatorname{rank}(G) \le k$, $s_G = \operatorname{tr}(G) = s/2$) and $C = \sum_{i=1}^k A_i^T A_i = \operatorname{Ric}(G)$. In dimensions $d=5$ and $d=6$, the curvature identity gives
+\[
+N := 2X + \|W\|_F^2 = \|C\|_F^2 + 6\|G\|_F^2 - 6\|\operatorname{Proj}_{\Lambda^4} G\|_F^2.
+\]
+If $N \ge q s_G^2$ universally, minimizing over scale yields $E^*(d,k) \ge k - \frac{4(d+2)}{dq}$.
+
+In \texttt{run\_r3\_minima\_9d}, four low-dimensional cells remained open:
+$(5,5) \in (169/115, 509390086317207919464031996781/346623210999906476971754782720]$,
+$(6,4) \in [19/50, 127/213]$,
+$(6,5) \in [19/25, 20/21]$, and
+$(6,6) \in [143/100, 61/41]$.
+
+\section{Main Theorems Certified in Cleared-Denominator Integer Form}
+
+\paragraph{Theorem 1 (5D Calibration \& Strict Improvement).}
+In the prior 5D scalar relaxation ($m=3, r=2$), $1 - z + \frac{17}{16}z^2 + (1-z)^2 + \frac{27}{8}z^2 \ge \frac{46}{29}$ with equality iff $z = 8/29$, yielding $E^*(5,5) \ge 169/115$. Moreover,
+\[
+\frac{169}{115} < \frac{79216117}{53903965} < L_{5,5}^{\text{new}} < \frac{509390086317207919464031996781}{346623210999906476971754782720}.
+\]
+
+\paragraph{Theorem 2 (5D Exact Spectral Bridge).}
+For any rational $a = a_n/a_d > 1$ ($0 < a_d < a_n$), any $y_n \ge 0$, any $t, x$ satisfying $a|t| + |x| \le M$, and any upper bound $M_{\text{hi}} \ge M$ and lower bound $0 \le Y_{\text{lo}} \le y_n$,
+\[
+(a_n^2 - a_d^2)\big((y_n - x)^2 - t^2\big) + a_d^2 (M_{\text{hi}} - Y_{\text{lo}})^2 \ge 0.
+\]
+
+\paragraph{Theorem 3 (Universal 9D Cone Lower Bound for $(5,5)$).}
+Parameterizing the ordered 5D spectral cone $\lambda_1 \ge \dots \ge \lambda_5 \ge 0$ ($\lambda_6=0$) and $r_1 \ge r_2 \ge r_3 \ge r_4 \ge 0$ ($\rho = (0, r_4, r_3, r_2, r_1)$) by nonnegative gaps $g_0,\dots,g_4, h_0,\dots,h_3 \ge 0$ with $S = \sum \lambda_i + \sum r_j$, using the Pythagorean spectral parameter $\alpha = 195/28$ ($\sqrt{\alpha^2+1} = 197/28$, $c = 1/\alpha - 1/\sqrt{\alpha^2+1} = 56/38415$):
+\begin{itemize}
+\item Case 1 ($W_1 \ge c \delta_2$, where $W_1 = (r_1+r_2-r_3-r_4)/2$, $\delta_2 = \lambda_2 - \lambda_5$):
+$Q_1(g,h) \ge \frac{10780793}{6796561} S^2$.
+\item Case 2 ($W_1 \le c \delta_2$):
+$Q_2(g,h) \ge \frac{10780793}{6796561} S^2$.
+\end{itemize}
+Hence $q(5,5) \ge \frac{10780793}{6796561}$ and $E^*(5,5) \ge \frac{79216117}{53903965} = 1.469578666430197\dots$, closing $99.78\%$ of the prior gap.
+
+\paragraph{Theorem 4 (Sharper $(5,5)$ Witness \& Exact Degree-4 Algebraic Closure Bracket).}
+There exist explicit skew-symmetric integer matrices $B_1,\dots,B_5 \in \mathfrak{so}(5,\mathbb{Z})$ at grid scale $10^8$ whose exact sphere-averaged error is
+\[
+L_{5,5}^{\text{new}} = \frac{160735169841120263159417121331397}{109375000000000000000000000000000} \approx 1.4695786956902424,
+\]
+strictly improving the prior upper bound. Moreover, the exact algebraic closure polynomial
+\[
+P_4(L) = 38373150875 L^4 - 303479243750 L^3 + 893778658320 L^2 - 1159995217754 L + 558647368565
+\]
+changes sign strictly across the certified bracket: $P_4(79216117/53903965) > 0 > P_4(L_{5,5}^{\text{new}})$.
+
+\paragraph{Theorem 5 (6D Coupled 4-Form + 2-Plane Ricci Algebraic Bridge).}
+For any 6D configuration with two-plane Ricci traces $t_1 + t_2 + t_3 = 2 s$ and dual 4-form operator $S_\Omega$ ($\|S_\Omega\|_F^2 = D$), decoupling $H(\beta) = S_\Omega - \sum_{m=1}^3 \beta_m R_m$ ($\sum \beta_m = 0$, $D_{\text{eff}} = D - 12\|\beta\|_2^2 > 0$) satisfies the exact cleared-denominator quadratic completion and rank-$k$ Schur-complement bound $q \ge \frac{2}{3} + \frac{6 z}{k z + u^2}$.
+
+\paragraph{Theorem 6 (Exact Zero-Box Closure $E^*(6,5) = 20/21$).}
+With $\beta_m = -\frac{1}{2}(a_m - \bar{a})$ on all $0 \le c \le b \le a$, every eigenvalue case ($\sigma = \pm 1$, including the $3\times 3$ leading principal minors of $2\bar{a}I - M_3(-1)$, the quadratic upper bound $e_1(+1) \le (2a-b-c)/3$, and the Rayleigh lower bound $r = -e_2(-1) \ge (8a-b-c)/6$) satisfies $350 z - 83 u^2 \ge 0$, proving $q(6,5) \ge 112/85$ and $E^*(6,5) \ge 20/21$. Explicit weighted skew matrices attain $L = 20/21$ identically.
+
+\paragraph{Theorem 7 (Exact Zero-Box Closure $E^*(6,6) = 61/41$).}
+With the same universal $\beta_m = -\frac{1}{2}(a_m - \bar{a})$ on all $0 \le c \le b \le a$, every eigenvalue case ($\sigma = \pm 1$) satisfies $807 z - 143 u^2 \ge 0$, proving $q(6,6) \ge 656/555$ and $E^*(6,6) \ge 61/41$. Explicit weighted skew matrices attain $L = 61/41$ identically.
+
+\paragraph{Theorem 8 (Exact Zero-Box Closure $E^*(6,4) = 127/213$).}
+On all $0 \le c \le b \le a$, using $\beta_m = -\frac{1}{2}(a_m - \bar{a})$ for $5(b+c) \ge 2a$ (both $\sigma = \pm 1$ with Rayleigh vectors $(0,1,1)$ and $(-1,1,1)$) and $\beta_m = -\frac{1}{4}(a_m - \bar{a})$ for $5(b+c) \le 2a$ (with $3\times 3$ leading principal minors of $E_0 I - M_3(\pm 1)$ for $E_0 = (10a+5b+5c)/12$ and Rayleigh vector $(0,1,-\sigma)$), every case satisfies $2609 z - 979 u^2 \ge 0$, proving $q(6,4) \ge 1136/725$ and $E^*(6,4) \ge 127/213$. Explicit weighted skew matrices attain $L = 127/213$ identically.
+
+\paragraph{Theorem 9 (Non-Vacuity \& Equality-Obstruction Control).}
+Explicit integer realizations attain zero slack at the exact optimum points of $(5,5)$ ($\alpha=195/28$), $(6,4)$, $(6,5)$, and $(6,6)$, and the old $(5,5)$ lower-endpoint obstruction $149 \ne 146$ holds.
+
+\end{document}

@@ -1,0 +1,47 @@
+% Basanos Lean 4.36.0 Strict Math Referee — Verbatim Source Statement
+% Route ID: PILOT3-ARITHMETIC-TENSOR-I6
+% Target:   Pilot3_ArithmeticTensor_I6_Rigidity
+% Source:   OpenAI Dec 11 2026 Arithmetic-tensor-geometry + Codex Arena #4 (I_6 Coupled Rank-2)
+
+\section*{Exact Mathematical Problem (Cleared-Denominator Formulation)}
+Let $L \in \mathbb{Z}$ be a positive integer. Consider an arithmetic decomposition of the $n \times n$ identity matrix
+\[
+  I_n = A + P + N,
+\]
+where $A \in \mathbb{Q}^{n \times n}$ has $\operatorname{rank}_{\mathbb{Q}}(A) \le 2$, $P \in L\mathbb{Z}^{n \times n}$, and $L^2 N \in \mathbb{Z}^{n \times n}$.
+Setting $B = L^2 A \in \mathbb{Z}^{n \times n}$, $\tilde{P} = P/L \in \mathbb{Z}^{n \times n}$, and $e = L^2 N \in \mathbb{Z}^{n \times n}$, this is equivalent to the cleared-denominator integer identity
+\[
+  L^2 I_n = B + L^3 \tilde{P} + e, \qquad d B = U V \text{ for some } d \in \mathbb{Z}\setminus\{0\},\; U \in \mathbb{Z}^{n \times 2},\; V \in \mathbb{Z}^{2 \times n}.
+\]
+The squared real Frobenius error is $\|N\|_F^2 = L^{-4} \|e\|_F^2$, where $\|e\|_F^2 = \sum_{i,j} e_{ij}^2$.
+
+\section*{Locked Target Statements}
+
+\subsection*{Theorem 1 (All-$L$ Two-Block Baseline on $I_6$)}
+For every integer $L \ge 2$, there exist integer matrices $U \in \mathbb{Z}^{6 \times 2}$, $V \in \mathbb{Z}^{2 \times 6}$, $\tilde{P} \in \mathbb{Z}^{6 \times 6}$, and $e \in \mathbb{Z}^{6 \times 6}$ such that
+\[
+  L^2 I_6 = U V + L^3 \tilde{P} + e, \qquad \forall i,j,\; -L \le e_{ij} \le L, \qquad \sum_{i,j} e_{ij}^2 = 4 L^2 + 2.
+\]
+
+\subsection*{Theorem 2 (Exact $I_7$ Cleared-Denominator Obstruction for All $L \ge 11$)}
+For every integer $L \ge 11$, there do NOT exist $d \in \mathbb{Z}\setminus\{0\}$, $U \in \mathbb{Z}^{7 \times 2}$, $V \in \mathbb{Z}^{2 \times 7}$, and $B, \tilde{P}, e \in \mathbb{Z}^{7 \times 7}$ satisfying $d B = U V$, $L^2 I_7 = B + L^3 \tilde{P} + e$, and $-L \le e_{ij} \le L$ for all $i, j$.
+
+\subsection*{Theorem 3 (Global Optimality of $4 L^2 + 2$ on $I_6$ for All $L \ge 15$)}
+For every integer $L \ge 15$, and every $d \in \mathbb{Z}\setminus\{0\}$, $U \in \mathbb{Z}^{6 \times 2}$, $V \in \mathbb{Z}^{2 \times 6}$, and $B, \tilde{P}, e \in \mathbb{Z}^{6 \times 6}$ satisfying
+\[
+  d B = U V \qquad \text{and} \qquad L^2 I_6 = B + L^3 \tilde{P} + e,
+\]
+the squared Frobenius error satisfies
+\[
+  \sum_{i=0}^{5} \sum_{j=0}^{5} e_{ij}^2 \;\ge\; 4 L^2 + 2.
+\]
+In particular, no coupled rank-2 decomposition (even without the entrywise bound $|e_{ij}| \le L$) can strictly beat $4 L^2 + 2$ for any $L \ge 15$.
+
+\subsection*{Theorem 4 (Corollary for Codex Arena \#4: $L = 2^s$, $s \ge 4$)}
+For every natural number $s \ge 4$, setting $L = 2^s$, every integer factorization $U \in \mathbb{Z}^{6 \times 2}, V \in \mathbb{Z}^{2 \times 6}$ and $\tilde{P}, e \in \mathbb{Z}^{6 \times 6}$ satisfying $L^2 I_6 = U V + L^3 \tilde{P} + e$ and $|e_{ij}| \le L$ obeys $\sum_{i,j} e_{ij}^2 \ge 4 L^2 + 2$ (at $s = 4, L = 16$: $\sum e_{ij}^2 \ge 1026$).
+
+\subsection*{Theorem 5 (Exact Structural Rigidity of All Equality Cases for $L \ge 15$)}
+Under the hypotheses of Theorem 3, if $\sum_{i,j} e_{ij}^2 = 4 L^2 + 2$, then there exists an integer matrix $Z \in \mathbb{Z}^{6 \times 6}$ with $\|Z\|_F^2 = 4$, $\|Z^2\|_F^2 = 2$, and $e = L Z - Z^2$ entrywise (hence every equality-attaining $e$ has exactly four entries of $\pm L$, two entries of $\pm 1$, and thirty zeros).
+
+\subsection*{Non-Vacuity and Tightness Control}
+At $L = 16$, there exist explicit integer matrices $U, V, \tilde{P}, e$ attaining $L^2 I_6 = U V + L^3 \tilde{P} + e$, $|e_{ij}| \le 16$, and $\sum_{i,j} e_{ij}^2 = 1026$.

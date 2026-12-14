@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "aletheia_pilot4_r3_minima",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

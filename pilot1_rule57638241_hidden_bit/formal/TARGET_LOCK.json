@@ -1,0 +1,38 @@
+{
+  "schema": "aletheia.basanos_lean_target_lock.v1",
+  "route_id": "PILOT1-CA57638241-W11",
+  "claim_authority": "NONE",
+  "locked_utc": "2026-12-14T06:56:29.075455+00:00",
+  "target_name": "Pilot1_CA57638241_HiddenBit11",
+  "primary_source": "arXiv:2503.16593v1 (Rule 57638241, Fig. 1, Eq. 52) + Codex Pilot 1 Design",
+  "locked_theorems": [
+    "AletheiaSpec.AllTimeInductionProp",
+    "AletheiaSpec.CalibrationControlsProp",
+    "AletheiaSpec.HiddenBitAllTimeProp",
+    "AletheiaSpec.SeparatingPairAndImpossibilityProp",
+    "AletheiaSpec.NonVacuityControlProp",
+    "AletheiaSpec.LagrangeEquilateralBalanceProp"
+  ],
+  "artifacts_sha256": {
+    "SOURCE.tex": {
+      "sha256": "de8f880f25edd473efd1e05e55496b4cc4d0353015712b52caa5a035b7f13e22",
+      "bytes": 4636
+    },
+    "Spec.lean": {
+      "sha256": "0141348aae52c7b67b8b7e1be1066323af8676118351df3f7f00fb502126bea5",
+      "bytes": 8337
+    },
+    "ProofAudit.lean": {
+      "sha256": "1a13752c12909de5a202994c28b93d6e2277bea276e11f0b06baa2ffe69a526c",
+      "bytes": 2756
+    },
+    "lean-toolchain": {
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    "STATEMENT_FAITHFULNESS.md": {
+      "sha256": "25cecf3ff86fd3416f1d5dda4ed14e8137f39d6eb319519264f23919eb571ac9",
+      "bytes": 3807
+    }
+  }
+}

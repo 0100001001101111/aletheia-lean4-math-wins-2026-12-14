@@ -1,0 +1,42 @@
+{
+  "schema": "aletheia.basanos_lean_target_lock.v1",
+  "route_id": "UNSPECIFIED",
+  "claim_authority": "NONE",
+  "locked_utc": "2026-12-14T13:16:18.256446+00:00",
+  "target_name": "BasanosMathTarget",
+  "primary_source": "See SOURCE.tex",
+  "locked_theorems": [
+    "AletheiaSpec.CalibrationOld55LowerProp",
+    "AletheiaSpec.SpectralBridge5DProp",
+    "AletheiaSpec.FiveFiveGlobalLowerBoundProp",
+    "AletheiaSpec.FiveFiveSharperWitnessAndQuarticProp",
+    "AletheiaSpec.SixDRicciBridgeProp",
+    "AletheiaSpec.SixDFiveExactClosureProp",
+    "AletheiaSpec.SixDSixExactClosureProp",
+    "AletheiaSpec.SixDFourExactClosureProp",
+    "AletheiaSpec.NonVacuityAndImpostorControlProp",
+    "AletheiaSpec.LagrangeEquilateralBalanceProp"
+  ],
+  "artifacts_sha256": {
+    "SOURCE.tex": {
+      "sha256": "3f76e5d5421cbd9260497969969b2fe1f5eb3f8cde9857aa568ae56a0e5cee7e",
+      "bytes": 6277
+    },
+    "Spec.lean": {
+      "sha256": "1eea628ddf3d53f3e2ab5deff260b83a8de000e4181382ba0d73dc53d1934fb3",
+      "bytes": 19361
+    },
+    "ProofAudit.lean": {
+      "sha256": "6a6cbba2a2eb75423cbde3eb87c3c7c6b68b3b4728261ee4d4575c418adcef90",
+      "bytes": 3371
+    },
+    "lean-toolchain": {
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    "STATEMENT_FAITHFULNESS.md": {
+      "sha256": "fea71da175885a5d35a82768c60835729e3db8c138bb1e517b8d73ec12e45f94",
+      "bytes": 4831
+    }
+  }
+}

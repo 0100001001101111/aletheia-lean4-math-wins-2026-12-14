@@ -1,0 +1,52 @@
+% Basanos Lean 4.36.0 Strict Math Referee — Verbatim Source Statement
+% Route ID: PILOT1-CA57638241-W11
+% Target:   Pilot1_CA57638241_HiddenBit11
+% Source:   arXiv:2503.16593v1 (Rule 57638241, Fig. 1, Eq. 52) + Codex Pilot 1 Design
+
+\section*{1. Model: Reversible 3-State Brickwork Cellular Automaton Rule 57638241}
+Let $\mathcal{C} = \{0, 1, 2\}$ denote the three local states (vacuum $\varnothing = 0$, negative $- = 1$, positive $+ = 2$) on the integer lattice $\mathbb{Z}$, with infinite configurations $x : \mathbb{Z} \to \mathcal{C}$.
+Under the Figure~1 pair labeling of arXiv:2503.16593v1:
+\[
+0=(0,0),\; 1=(0,1),\; 2=(1,0),\; 3=(1,1),\; 4=(0,2),\; 5=(2,0),\; 6=(2,2),\; 7=(1,2),\; 8=(2,1),
+\]
+Rule $57638241$ fixes the vacuum pair $0 \mapsto 0$ and permutes labels $1\dots 8 \mapsto (5,7,6,3,8,2,4,1)$, defining the bijective two-site gate $g : \mathcal{C}^2 \to \mathcal{C}^2$:
+\[
+g(0,0)=(0,0),\; g(0,1)=(2,0),\; g(0,2)=(1,1),\;
+g(1,0)=(1,2),\; g(1,1)=(2,2),\; g(1,2)=(0,2),\;
+g(2,0)=(2,1),\; g(2,1)=(0,1),\; g(2,2)=(1,0).
+\]
+One full brickwork tick $T = U_{\mathrm{odd}} \circ U_{\mathrm{even}}$ applies $g$ simultaneously on all even bonds $(2k, 2k+1)$ and then on all odd bonds $(2k+1, 2k+2)$. For any configuration $x : \mathbb{Z} \to \mathcal{C}$, anchor $j \in \mathbb{Z}$, and width $w \in \mathbb{N}$, let $W(x, j, w) = [x(j), x(j+1), \dots, x(j+w-1)]$.
+
+\section*{2. Locked Target Theorems}
+\begin{enumerate}
+\item \textbf{All-Time Local-to-Global Induction (\texttt{AllTimeInductionProp}).}
+For any gate $g$, width $w \in \mathbb{N}$, even shift $d = 2m \in \mathbb{Z}$, and readout $f : \mathcal{C}^* \to \alpha$, if $f(W(Tx, 2k+1+d, w)) = f(W(x, 2k+1, w))$ holds for all $x : \mathbb{Z} \to \mathcal{C}$ and $k \in \mathbb{Z}$, then $f(W(T^n x, 2k+1+nd, w)) = f(W(x, 2k+1, w))$ holds for all $n \in \mathbb{N}$, all $x : \mathbb{Z} \to \mathcal{C}$, and all $k \in \mathbb{Z}$.
+
+\item \textbf{Calibration Controls (\texttt{CalibrationControlsProp}).}
+(a) $g_{57638241}$ is bijective and fixes $(0,0)$.
+(b) For the pure swap gate $g_{\mathrm{swap}}(a,b)=(b,a)$, even sites shift by $+2$ and odd sites shift by $-2$ for all time $n \in \mathbb{N}$.
+(c) For the identity gate $g_{\mathrm{id}}(a,b)=(a,b)$ and every width $w \in \mathbb{N}$, every Boolean readout $f$ satisfying $f(W(Tx, j \pm 2, w)) = f(W(x, j, w))$ for all $x, j$ is constant on all length-$w$ words.
+(d) On Rule $57638241$, the published width-3 readout $b_3(w_0,w_1,w_2) = ((w_0 + g_L(w_1,w_2)) \bmod 3 \neq 0)$ is nonconstant and pointwise conserved at odd anchors with shift $d = -2$ for all time $n \in \mathbb{N}$.
+
+\item \textbf{New Width-11 Hidden Bit Conservation For All Time (\texttt{HiddenBitAllTimeProp}).}
+For a width-11 strip $w = (w_0,\dots,w_{10})$ with even-bond outputs $(y_2,y_3)=g(w_1,w_2)$, $(y_4,y_5)=g(w_3,w_4)$, $(y_6,y_7)=g(w_5,w_6)$, $(y_8,y_9)=g(w_7,w_8)$, $(y_{10},y_{11})=g(w_9,w_{10})$ and residues $r_k = (w_{2k}+y_{2k+2})\bmod 3$, define the Boolean readout
+\[
+H_{11}(w) \;=\; [r_0 \neq 0 \land r_1 = 0 \land r_2 = 0 \land r_3 = 0 \land r_4 \neq 0] \;\land\; \Bigl([r_0=2] \oplus [w_1=0] \oplus [y_4=y_5] \oplus [w_5=w_6] \oplus [y_9=0] \oplus [r_4=1]\Bigr).
+\]
+Then for every $n \in \mathbb{N}$, every infinite configuration $x : \mathbb{Z} \to \mathcal{C}$, and every $k \in \mathbb{Z}$:
+\[
+H_{11}\bigl(W(T^n x,\, 2k+1-2n,\, 11)\bigr) \;=\; H_{11}\bigl(W(x,\, 2k+1,\, 11)\bigr).
+\]
+
+\item \textbf{Separating Pair and Universal Impossibility for Strictly Shorter Moving Detectors (\texttt{SeparatingPairAndImpossibilityProp}).}
+Let $u_{11} = [0,0,1,0,1,0,1,0,1,0,0]$ and $v_{11} = [0,0,1,0,1,0,1,0,1,0,2]$. Then:
+(a) $H_{11}(u_{11}) = \mathrm{false}$ and $H_{11}(v_{11}) = \mathrm{true}$.
+(b) For EVERY label type $\alpha$, EVERY strictly shorter width $1 \le w' \le 10$, EVERY contiguous subwindow offset $s$ with $s + w' \le 11$, EVERY detector $q : \mathcal{C}^* \to \alpha$, and EVERY injective tick-relabeling map $\pi : \alpha \to \alpha$ (including all fixed detectors $\pi = \mathrm{id}$ and all cyclic label permutations), if
+\[
+\forall x : \mathbb{Z} \to \mathcal{C},\; \forall k \in \mathbb{Z},\quad q(W(Tx, 2k+1+s-2, w')) = \pi\bigl(q(W(x, 2k+1+s, w'))\bigr),
+\]
+then $q(\mathrm{subword}(u_{11}, s, w')) = q(\mathrm{subword}(v_{11}, s, w'))$.
+
+\item \textbf{Non-Vacuity Control (\texttt{NonVacuityControlProp}).}
+There exist infinite configurations $x_u, x_v : \mathbb{Z} \to \mathcal{C}$ realizing $u_{11}$ and $v_{11}$ at anchor $j=1$, and the width-3 detector $b_3$ inhabits the shorter-detector hypothesis at $s=0, w'=3$ with $\pi = \mathrm{id}$ and agrees on $u_{11}$ and $v_{11}$.
+\end{enumerate}

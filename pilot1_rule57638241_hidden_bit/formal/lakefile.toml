@@ -1,0 +1,15 @@
+name = "aletheia_math_referee"
+version = "0.1.0"
+defaultTargets = ["Warmup", "Conjectures", "ProofAudit"]
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Warmup"
+
+[[lean_lib]]
+name = "Conjectures"
+
+[[lean_lib]]
+name = "ProofAudit"

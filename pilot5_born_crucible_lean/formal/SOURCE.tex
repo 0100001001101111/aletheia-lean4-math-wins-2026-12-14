@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Pilot 5 (\texttt{PILOT5-BORN-CRUCIBLE-LEAN}): Restricted Ternary Born-Rule Uniqueness, Orthogonal Ternary Classification, and the All-Depth Power-of-Two Invariant}
+\date{2026-12-14}
+\begin{document}
+\maketitle
+
+\section{Scope and Primary Source}
+This specification formalizes the exact algebraic, number-theoretic, and combinatorial theorems established in Project Aletheia's \texttt{run\_v1a\_born\_crucible} investigation (\texttt{RESULTS\_EMERGENT\_V1A\_SCAN.md}, \texttt{Unrestricted.lean}, \texttt{receipts/experiment\_contract.md}, \texttt{receipts/power\_of\_two\_invariant.md}) in standalone zero-Mathlib Lean~4.36.0 (\texttt{import Init} only).
+
+\section{Objects and Definitions}
+\begin{enumerate}
+\item \textbf{Vectors, Matrices, and Signed Permutations.} Let $v = (x_0,x_1,x_2,x_3) \in \mathbb{Z}^4$ with squared Euclidean norm $\|v\|_2^2 = \sum_{i=0}^3 x_i^2$. A $4\times 4$ integer matrix $M$ acts by matrix-vector multiplication $v \mapsto Mv$, with transpose $M^T$. A signed permutation $P \in B_4$ ($|B_4| = 24 \times 16 = 384$) permutes the four coordinates via a bijection $\pi \in S_4$ and multiplies each output coordinate by $\pm 1$.
+\item \textbf{Canonical Ternary Presentations.} A column $c \in \{-1,0,1\}^4$ is \emph{canonical} if $c \ne 0$ and its first nonzero entry is $+1$ (equivalently $c >_{\mathrm{lex}} -c$). There are exactly $40$ canonical columns ($4, 12, 16, 8$ of $\ell_1$-support $k=1,2,3,4$), giving $\binom{40}{4} = 91{,}390$ ordered canonical $4\times 4$ ternary presentations $M = [c_0, c_1, c_2, c_3]$ with $c_0 <_{\mathrm{lex}} c_1 <_{\mathrm{lex}} c_2 <_{\mathrm{lex}} c_3$.
+\item \textbf{Finite Detector-Law Family.} A detector law $L = (e_2, e_3, e_5, e_7) \in \{1,2,3\}^4$ ($81$ laws) assigns to any integer amplitude $z \in \mathbb{Z}$ with $|z| = 2^{v_2} 3^{v_3} 5^{v_5} 7^{v_7} r$ ($\gcd(r,210)=1$) the weight
+\[
+w_L(0) = 0, \qquad w_L(z) = 2^{e_2 v_2} 3^{e_3 v_3} 5^{e_5 v_5} 7^{e_7 v_7} r^2 \quad (z \ne 0).
+\]
+The Born (quadratic) law is $L_{\mathrm{Born}} = (2,2,2,2)$, for which $w_{L_{\mathrm{Born}}}(z) = z^2$ for all $z \in \mathbb{Z}$. For any vector $v$, its branch mass is $W_L(v) = \sum_i w_L(v_i)$.
+\item \textbf{Primitive Circuit Words and Remote-Flag Conservation.} Starting from a basis state $e_j$, a primitive circuit word $w$ applies a finite sequence of vertices $M$, $M^T$, and signed permutations $P \in B_4$; its \emph{vertex depth} $h(w)$ counts the applications of $M$ and $M^T$ (signed permutations cost depth $0$). Applying an intervention $A \in \{M, M^T\}$ to both a prepared branch $v$ and a tagged reference branch $e_0$ preserves the remote flag iff
+\[
+\frac{W_L(v)}{W_L(v)+1} = \frac{W_L(Av)}{W_L(Av) + W_L(Ae_0)} \iff W_L(Av) = W_L(v)\, W_L(Ae_0).
+\]
+\item \textbf{Three-Path Tagged-Mask Apparatus and Sorkin Residual.} For $M \in \mathbb{Z}^{4\times 4}$, input $v \in \mathbb{Z}^4$, open-wire mask $m \in \{0,\dots,7\}$ on wires $0,1,2$ (wire $3$ permanently dumped), and phase mask $\phi \in \{0,\dots,7\}$, let $u = Mv$. Each opened wire $b < 3$ contributes $(-1)^{\phi_b} M_{r,b} u_b$ to transmitted slot $r \in \{0..3\}$; each closed wire $b$ contributes $M_{r,b} u_b$ to its own tagged dump block $4(1+b)+r$, yielding a $20$-slot amplitude vector $\mathrm{splitPaths}(M, v, m, \phi)$. The third-order Sorkin residual at input $v$, phase $\phi$, bin $r$ is
+\[
+I_3(M, L, v, \phi, r) = \sum_{m=0}^{7} (-1)^{3 - \mathrm{popcount}(m)} \frac{w_L(\mathrm{splitPaths}(M,v,m,\phi)_r)}{W_L(\mathrm{splitPaths}(M,v,m,\phi))}.
+\]
+\end{enumerate}
+
+\section{Locked Headline Theorems}
+\begin{enumerate}
+\item \textbf{Theorem 1 (\texttt{UnrestrictedBornUniquenessProp}).} Under unrestricted overlap preparation ($0 < p+q$, $0 < f(2)$, $f(0)=0$, $f(1)=1$, $p f(2) = 2(p+q) = q f(2)$, and the free-preparation recurrence identity), $p = q$, $f(2) = 4$, and $f(n) = n^2$ for all $n \in \mathbb{N}$. Moreover, over any additive right-cancellative weight system $(A, +, \iota)$, the recurrence forces $f(n) = \iota(n^2)$ for all $n \in \mathbb{N}$.
+\item \textbf{Theorem 2 (\texttt{BornFlagConservationIffOrthogonalProp}).} For any $M \in \mathbb{Z}^{4\times 4}$ whose four columns each have squared norm $k > 0$ and whose first row has squared norm $k$, Born-rule remote-flag conservation on the four depth-$1$ states $M e_j$ under $M^T$ holds if and only if $M^T M = k I_4$. Conversely, $M^T M = M M^T = k I_4$ implies $\|Mv\|_2^2 = \|M^T v\|_2^2 = k\|v\|_2^2$ for all $v \in \mathbb{Z}^4$, and $w_{L_{\mathrm{Born}}}(z) = z^2$ for all $z$.
+\item \textbf{Theorem 3 (\texttt{NonmixingK1TotalBlindnessProp}).} Every signed permutation $P \in B_4$ preserves $W_L(Pv) = W_L(v)$ and $W_L(Pe_0) = 1$ for all $81$ laws $L$ and all $v \in \mathbb{Z}^4$. In particular, the unique $k=1$ canonical orthogonal table (\texttt{890}) preserves remote flags identically for all $81$ laws and cannot distinguish any law.
+\item \textbf{Theorem 4 (\texttt{FourSquaresMod8Pow2InvariantProp}).}
+\begin{itemize}
+\item[(a)] If $a,b,c,d \in \mathbb{N}$ satisfy $8 \mid a^2+b^2+c^2+d^2$, then $2 \mid a,b,c,d$. Consequently, if $a^2+b^2+c^2+d^2 = 2^e$, then every entry lies in $\{0\} \cup \{2^m : m \in \mathbb{N}\}$.
+\item[(b)] For any $M \in \mathbb{Z}^{4\times 4}$ with $M^T M = M M^T = k I_4$ and $k \in \{2, 4\}$, every basis state $e_j$, and every primitive circuit word $w$ of arbitrary vertex depth $h \in \mathbb{N}$, the state $v = \mathrm{evalWord}(M, w, e_j)$ has $\|v\|_2^2 = k^h$ and every entry $|v_i|$ is either $0$ or a power of $2$.
+\item[(c)] Consequently, for every law $L = (2, e_3, e_5, e_7)$ (all $27$ laws with $e_2 = 2$), $w_L(v_i) = v_i^2$ bin by bin and $W_L(v) = W_{L_{\mathrm{Born}}}(v)$ at every primitive depth $h \in \mathbb{N}$, proving all-depth odd-prime blindness on primitive words.
+\end{itemize}
+\item \textbf{Theorem 5 (\texttt{FiniteTernaryOrthogonalityClassificationProp}).} Among all $\binom{40}{4} = 91{,}390$ canonical ternary presentations $M = [c_0,c_1,c_2,c_3]$ with $c_0 <_{\mathrm{lex}} c_1 <_{\mathrm{lex}} c_2 <_{\mathrm{lex}} c_3$, $M^T M = k I_4$ ($k \in \{1,2,3,4\}$) holds if and only if $M$ is one of exactly $14$ matrices: $1$ at $k=1$ (\texttt{890}), $3$ at $k=2$ (\texttt{10199, 41634, 51239}), $8$ at $k=3$ (\texttt{36671, 37152, 48128, 49002, 65824, 66530, 72447, 72760}), and $2$ at $k=4$ (\texttt{75606, 79595}). All $14$ satisfy $M M^T = k I_4$, and within each $k \in \{1,2,3,4\}$ all tables lie in a single signed-permutation equivalence class $M' = P_L M_{\mathrm{rep}} P_R$.
+\item \textbf{Theorem 6 (\texttt{K3BornRuleUniquenessAll8Prop}).} On the canonical $k=3$ conference matrix $M_{36671}$, explicit primitive circuits of preparation depth $1, 1, 2, 3$ starting from $e_0$ lock $e_3 = 2$, $e_2 = 2$, $e_5 = 2$, and $e_7 = 2$ respectively. By signed-permutation transport, for \emph{every one} of the $8$ orthogonal $k=3$ tables and every valid law $L \in \{1,2,3\}^4$, remote-flag conservation on primitive words of depth $\le 3$ holds if and only if $L = L_{\mathrm{Born}} = (2,2,2,2)$.
+\item \textbf{Theorem 7 (\texttt{K2AndK4LockingAndMaskedBreakProp}).}
+\begin{itemize}
+\item[(a)] For all $3$ orthogonal $k=2$ tables, depth-$1$ primitive flag conservation forces $e_2 = 2$, while all $27$ laws with $e_2 = 2$ agree identically with $L_{\mathrm{Born}}$ at all primitive depths ($3 \times 27 = 81$ pairs).
+\item[(b)] For both orthogonal $k=4$ tables (\texttt{75606, 79595}), depth-$1$ primitive flag conservation forces $e_2 = 2$, and all $27$ laws with $e_2 = 2$ agree identically with $L_{\mathrm{Born}}$ at all primitive depths. However, on the $3$-path tagged-mask apparatus ($\mathrm{mask}=7, \phi=0$), an explicit depth-$1$ state breaks the power-of-$2$ barrier and forces $e_3 = 2$ via compound-flag conservation ($4/5$ vs $32/37$ or $32/49$), and the Sorkin residual $I_3(e_0, \phi=0, r=3)$ equals $0$ for $e_3=2$, $-21/80 \ne 0$ for $e_3=1$, and $+63/272 \ne 0$ for $e_3=3$, leaving exactly $9$ laws per table ($2 \times 9 = 18$ pairs) that match $L_{\mathrm{Born}}$ on all exposed counts $\{0,1,2,3,4,6\}$.
+\item[(c)] Total surviving pairs across all $13$ orthogonal mixing tables: $3\cdot 27 + 8\cdot 1 + 2\cdot 9 = 107$ ($13$ Born $+$ $94$ observationally-Born-identical non-quadratic laws).
+\end{itemize}
+\item \textbf{Theorem 8 (\texttt{NonVacuityAndImpostorControlsProp}).} Explicit impostor witnesses show: (i) $(1,2,2,2)$ fails $k=2$ depth-$1$ flag conservation ($2/3 \ne 1/2$); (ii) $(2,1,2,2)$, $(1,2,2,2)$, $(2,2,1,2)$, $(2,2,2,3)$ fail $k=3$ flag conservation at exact depths $1, 1, 2, 3$ respectively; (iii) $(2,1,2,2)$ on $k=4$ (\texttt{75606}) passes every primitive word at every depth yet fails both the masked compound flag ($4/5 \ne 32/37$) and Sorkin $I_3 = 0$ ($-21/80 \ne 0$); (iv) non-orthogonal equal-support ternary mixing tables (\texttt{11347} at $k=2$, \texttt{36459} at $k=3$, \texttt{74217} at $k=4$) fail Born-rule flag conservation at depth $1$.
+\end{enumerate}
+
+\end{document}

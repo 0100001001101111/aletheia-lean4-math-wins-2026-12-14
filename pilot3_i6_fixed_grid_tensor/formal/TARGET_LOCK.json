@@ -1,0 +1,39 @@
+{
+  "schema": "aletheia.basanos_lean_target_lock.v1",
+  "route_id": "PILOT3-ARITHMETIC-TENSOR-I6",
+  "claim_authority": "NONE",
+  "locked_utc": "2026-12-14T08:25:00.965497+00:00",
+  "target_name": "Pilot3_ArithmeticTensor_I6_Rigidity",
+  "primary_source": "OpenAI Dec 11 2026 Arithmetic-tensor-geometry + Codex Arena #4 (I_6 Coupled Rank-2)",
+  "locked_theorems": [
+    "AletheiaSpec.TwoBlockBaselineProp",
+    "AletheiaSpec.I7ObstructionProp",
+    "AletheiaSpec.I6GlobalOptimalityProp",
+    "AletheiaSpec.I6Pow2CorollaryProp",
+    "AletheiaSpec.I6ExactRigidityProp",
+    "AletheiaSpec.NonVacuityControlProp",
+    "AletheiaSpec.LagrangeEquilateralBalanceProp"
+  ],
+  "artifacts_sha256": {
+    "SOURCE.tex": {
+      "sha256": "928040b17426d660527c51a5b6937da36f103911f55ee659576912ba20198e8b",
+      "bytes": 3636
+    },
+    "Spec.lean": {
+      "sha256": "56720211cca091252ddd8af909dd490164192749a76ff338a3b5a2bb9d70ad75",
+      "bytes": 4101
+    },
+    "ProofAudit.lean": {
+      "sha256": "99197a1c133c055263d3a398cf7c88aaaf8446e069464b2ee0edebf43abc5a52",
+      "bytes": 2754
+    },
+    "lean-toolchain": {
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    "STATEMENT_FAITHFULNESS.md": {
+      "sha256": "cdc9d1e5b1cc5a06a93d77a756628f094d09d42437d957425f89f2c4a817d478",
+      "bytes": 3561
+    }
+  }
+}

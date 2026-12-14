@@ -1,0 +1,40 @@
+{
+  "schema": "aletheia.basanos_lean_target_lock.v1",
+  "route_id": "PILOT5-BORN-CRUCIBLE-LEAN",
+  "claim_authority": "NONE",
+  "locked_utc": "2026-12-14T14:05:27.001180+00:00",
+  "target_name": "Pilot5BornCrucibleLean",
+  "primary_source": "emergent_physics_2026-12-10/run_v1a_born_crucible",
+  "locked_theorems": [
+    "AletheiaSpec.UnrestrictedBornUniquenessProp",
+    "AletheiaSpec.BornFlagConservationIffOrthogonalProp",
+    "AletheiaSpec.NonmixingK1TotalBlindnessProp",
+    "AletheiaSpec.FourSquaresMod8Pow2InvariantProp",
+    "AletheiaSpec.FiniteTernaryOrthogonalityClassificationProp",
+    "AletheiaSpec.K3BornRuleUniquenessAll8Prop",
+    "AletheiaSpec.K2AndK4LockingAndMaskedBreakProp",
+    "AletheiaSpec.NonVacuityAndImpostorControlsProp"
+  ],
+  "artifacts_sha256": {
+    "SOURCE.tex": {
+      "sha256": "41021a630cbca3a5d3e66a224257a2ddccb795a0dd91285f275516f1739f687f",
+      "bytes": 9016
+    },
+    "Spec.lean": {
+      "sha256": "1b6833155861e9d8b2b4b35294671f0cc43c84e94e462d98b269ecf8e9e918c5",
+      "bytes": 23074
+    },
+    "ProofAudit.lean": {
+      "sha256": "c34ab19e8481a795289e14af5ba95cac987939ae3619348af236903cdcc96644",
+      "bytes": 3410
+    },
+    "lean-toolchain": {
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    "STATEMENT_FAITHFULNESS.md": {
+      "sha256": "7aaf4fdd6b8bafb38a1e05a0d111db9877e7ec896c3ded3f25a0d7e372fcd0f2",
+      "bytes": 5735
+    }
+  }
+}
